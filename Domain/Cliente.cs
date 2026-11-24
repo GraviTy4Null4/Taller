@@ -8,5 +8,6 @@ namespace Taller_Reparacion.Domain
         public int Id_Cliente { get; set; }
         public string Nombre { get; set; }
         public string telefono { get; set; }
+        public List<Equipo> Equipos { get; set; }
     }
 }

@@ -9,7 +9,9 @@ namespace Taller_Reparacion.Domain
         public String Nombre { get; set; }
         public String Nombre_usuario { get; set; }
         public String Contraseña { get; set; }
-        public String Rol { get; set; }
+        public int Id_Rol { get; set; }
+        public Rol Rol { get; set; }
         public Boolean Activo { get; set; }
+        public List<EventoOrden> EventosOrden { get; set; }
     }
 }

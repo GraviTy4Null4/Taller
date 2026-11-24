@@ -1,10 +1,216 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    Layout = null;
 }
+<!DOCTYPE html>
+<html lang="es">
+<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pagina del administrador</title>
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    </head>
+    <nav>
+        <h1>Gestión de Servicio</h1>
+        <div class="nav-links">
+            <button class="active" onclick="showScreen('recepcion', this)">Registrar Orden</button>
+            <button onclick="showScreen('tecnico', this)">Gestionar Orden (Técnico)</button>
+            <button onclick="showScreen('historial', this)">Historiales</button>
+        </div>
+    </nav>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+    <div class="container">
+
+        <!-- PANTALLA 1: REGISTRAR ORDEN DE SERVICIO (CORE) -->
+        <div id="recepcion" class="screen active">
+            <h2>Nueva Orden de Servicio</h2>
+            <p>Registre los datos del cliente, el equipo y la falla reportada para generar la orden.</p>
+
+            <form onsubmit="event.preventDefault(); alert('Orden creada con éxito. Folio generado: ORD-001');">
+                <!-- Registro de Cliente -->
+                <h3>1. Datos del Cliente</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre del Cliente</label>
+                        <input type="text" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="Ej. 555-1234" required>
+                    </div>
+                </div>
+
+                <!-- Registro de Equipo -->
+                <h3>2. Datos del Equipo</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tipo de Dispositivo</label>
+                        <select required>
+                            <option value="">Seleccione...</option>
+                            <option value="smartphone">Smartphone</option>
+                            <option value="laptop">Laptop</option>
+                            <option value="tablet">Tablet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Marca</label>
+                        <input type="text" placeholder="Ej. Samsung, HP" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" placeholder="Ej. Galaxy S21" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Serie</label>
+                        <input type="text" placeholder="Opcional">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Accesorios que se dejan (Cargador, funda, etc.)</label>
+                        <input type="text" placeholder="Ej. Funda negra, sin cargador">
+                    </div>
+                </div>
+
+                <!-- Registro de Falla -->
+                <h3>3. Servicio / Falla Reportada</h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Descripción detallada de la falla</label>
+                        <textarea placeholder="Ej. Pantalla estrellada, no carga, etc." required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Registrar Orden y Generar Comprobante</button>
+            </form>
+        </div>
+
+        <!-- PANTALLA 2: GESTIÓN TÉCNICA Y ACTUALIZACIÓN DE ORDEN -->
+        <div id="tecnico" class="screen">
+            <h2>Gestión y Diagnóstico de Orden</h2>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Ingrese el Folio de la Orden (Ej. ORD-001)">
+                <button class="btn" style="margin-top:0;">Buscar Orden</button>
+            </div>
+
+            <!-- Vista de detalles (Simulada tras búsqueda) -->
+            <div style="border: 1px solid var(--border); padding: 1.5rem; border-radius: 4px; background: #fafafa;">
+                <h3>Detalles Actuales (Folio: ORD-001)</h3>
+                <p><strong>Cliente:</strong> Juan Pérez | <strong>Equipo:</strong> Smartphone Samsung Galaxy S21</p>
+                <p><strong>Falla Reportada:</strong> Pantalla estrellada.</p>
+
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--border);">
+
+                <form onsubmit="event.preventDefault(); alert('Estado y costos actualizados correctamente.');">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Cambiar Estado de la Orden</label>
+                            <select>
+                                <option value="RECIBIDO">Recibido</option>
+                                <option value="EN_DIAGNOSTICO">En Diagnóstico</option>
+                                <option value="EN_REPARACION">En Reparación</option>
+                                <option value="LISTO">Listo</option>
+                                <option value="ENTREGADO">Entregado</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Diagnóstico Técnico</label>
+                            <textarea placeholder="Ingrese el diagnóstico encontrado tras la revisión..."></textarea>
+                        </div>
+                    </div>
+
+                    <h3>Registro de Refacciones y Costos</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Agregar Refacción Usada</label>
+                            <input type="text" placeholder="Ej. Pantalla 6.2 pulgadas">
+                        </div>
+                        <div class="form-group">
+                            <label>Costo de la Refacción ($)</label>
+                            <input type="number" placeholder="Ej. 1500" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Costo de Mano de Obra ($)</label>
+                            <input type="number" placeholder="Ej. 500" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Costo Total Calculado</label>
+                            <input type="text" value="$ 0.00" disabled style="background-color: #e9ecef; font-weight: bold;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Guardar Cambios y Actualizar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: HISTORIALES (Dueño / Consultas) -->
+        <div id="historial" class="screen">
+            <h2>Consultar Historiales</h2>
+            <p>Busque el historial de reparaciones por cliente o por dispositivo.</p>
+
+            <div class="search-bar">
+                <select style="max-width: 200px;">
+                    <option value="cliente">Buscar por Cliente</option>
+                    <option value="equipo">Buscar por Equipo</option>
+                    <option value="refaccion">Historial de Refacciones</option>
+                </select>
+                <input type="text" placeholder="Ingrese nombre, número de serie o nombre de refacción...">
+                <button class="btn" style="margin-top:0;">Consultar</button>
+            </div>
+
+            <!-- Tabla de resultados simulada -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Folio</th>
+                        <th>Cliente</th>
+                        <th>Equipo / Falla</th>
+                        <th>Estado Actual</th>
+                        <th>Costo Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10/Oct/2026</td>
+                        <td>ORD-001</td>
+                        <td>Juan Pérez</td>
+                        <td>Samsung S21 - Pantalla rota</td>
+                        <td><span style="color: #e67e22; font-weight: bold;">En Reparación</span></td>
+                        <td>$ 2,000.00</td>
+                    </tr>
+                    <tr>
+                        <td>05/Oct/2026</td>
+                        <td>ORD-000</td>
+                        <td>María López</td>
+                        <td>HP Pavilion - No enciende</td>
+                        <td><span style="color: #27ae60; font-weight: bold;">Entregado</span></td>
+                        <td>$ 850.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+            function showScreen(screenId, btnElement) {
+                // Ocultar todas las pantallas
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                // Mostrar la pantalla seleccionada
+                document.getElementById(screenId).classList.add('active');
+
+                // Actualizar botones de navegación
+                document.querySelectorAll('.nav-links button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                btnElement.classList.add('active');
+            }
+    </script>
+    <script src="/js/site.js"></script>
+</body>
+</html>             
