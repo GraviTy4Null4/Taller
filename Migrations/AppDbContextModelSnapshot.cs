@@ -170,13 +170,7 @@ namespace Taller_Reparacion.Migrations
                     b.Property<int>("EquipoId_Equipo")
                         .HasColumnType("int");
 
-                    b.Property<int?>("EquipoId_Equipo1")
-                        .HasColumnType("int");
-
                     b.Property<int>("EstadoOrdenId_EstadoOrden")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("EstadoOrdenId_EstadoOrden1")
                         .HasColumnType("int");
 
                     b.Property<DateOnly>("Fecha_recepcion")
@@ -185,24 +179,15 @@ namespace Taller_Reparacion.Migrations
                     b.Property<int>("TipoFallaId_TipoFalla")
                         .HasColumnType("int");
 
-                    b.Property<int?>("TipoFallaId_TipoFalla1")
-                        .HasColumnType("int");
-
                     b.HasKey("Id_OrdenServicio");
 
                     b.HasIndex("ClienteId_Cliente");
 
                     b.HasIndex("EquipoId_Equipo");
 
-                    b.HasIndex("EquipoId_Equipo1");
-
                     b.HasIndex("EstadoOrdenId_EstadoOrden");
 
-                    b.HasIndex("EstadoOrdenId_EstadoOrden1");
-
                     b.HasIndex("TipoFallaId_TipoFalla");
-
-                    b.HasIndex("TipoFallaId_TipoFalla1");
 
                     b.ToTable("OrdenServicios");
                 });
@@ -387,38 +372,26 @@ namespace Taller_Reparacion.Migrations
                     b.HasOne("Taller_Reparacion.Domain.Cliente", "Cliente")
                         .WithMany()
                         .HasForeignKey("ClienteId_Cliente")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Taller_Reparacion.Domain.Equipo", "Equipo")
-                        .WithMany()
-                        .HasForeignKey("EquipoId_Equipo")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Taller_Reparacion.Domain.Equipo", null)
                         .WithMany("OrdenesServicio")
-                        .HasForeignKey("EquipoId_Equipo1");
+                        .HasForeignKey("EquipoId_Equipo")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Taller_Reparacion.Domain.EstadoOrden", "EstadoOrden")
-                        .WithMany()
-                        .HasForeignKey("EstadoOrdenId_EstadoOrden")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Taller_Reparacion.Domain.EstadoOrden", null)
                         .WithMany("OrdenesServicio")
-                        .HasForeignKey("EstadoOrdenId_EstadoOrden1");
+                        .HasForeignKey("EstadoOrdenId_EstadoOrden")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Taller_Reparacion.Domain.TipoFalla", "TipoFalla")
-                        .WithMany()
-                        .HasForeignKey("TipoFallaId_TipoFalla")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Taller_Reparacion.Domain.TipoFalla", null)
                         .WithMany("OrdenesServicio")
-                        .HasForeignKey("TipoFallaId_TipoFalla1");
+                        .HasForeignKey("TipoFallaId_TipoFalla")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Cliente");
 

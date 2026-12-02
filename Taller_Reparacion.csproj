@@ -7,6 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="Pages\GestionarOrden.cshtml" />
+    <Content Remove="Pages\RegistrarOrden.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Pages\GestionarOrden.cshtml" />
+    <None Include="Pages\RegistrarOrden.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.6">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
