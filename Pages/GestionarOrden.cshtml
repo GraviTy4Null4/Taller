@@ -68,7 +68,7 @@
                         <select name="NuevoEstadoId">
                             @foreach (var estado in Model.EstadosOrden)
                             {
-                                if (estado.Id_EstadoOrden == o.EstadoOrdenId_EstadoOrden)
+                                if (estado.Id_EstadoOrden == o.EstadoOrden.Id_EstadoOrden)
                                 {
                                     <option value="@estado.Id_EstadoOrden" selected>@estado.Nombre</option>
                                 }
