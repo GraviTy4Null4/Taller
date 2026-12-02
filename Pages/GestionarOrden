@@ -1,0 +1,182 @@
+@page
+@model Taller_Reparacion.Pages.GestionarOrdenModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionar Orden</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<nav>
+    <span>Taller de Tecnología</span>
+    <div class="nav-links">
+        <button onclick="location.href='/RegistrarOrden'">Registrar Orden</button>
+        <button class="active">Gestionar Orden</button>
+        <button onclick="location.href='/Historiales'">Historiales</button>
+    </div>
+</nav>
+
+<div class="go-wrapper">
+    <h2 class="go-titulo">Gestión y Diagnóstico de Orden</h2>
+
+    <!-- Buscador por ID -->
+    <form method="get" class="go-buscador">
+        <input type="number" name="id" value="@Model.IdBuscado"
+               placeholder="Ingrese el ID de la orden..." />
+        <button type="submit">Buscar Orden</button>
+    </form>
+
+    @if (Model.Orden != null)
+    {
+        var o = Model.Orden;
+
+        <!-- Detalles de la orden -->
+        <div class="go-detalle">
+            <div class="go-detalle-header">
+                Detalles &mdash; Orden #<strong>@o.Id_OrdenServicio</strong>
+                &nbsp;|&nbsp; Recibido: @o.Fecha_recepcion.ToString("dd/MM/yyyy")
+            </div>
+            <div class="go-detalle-body">
+                <p><span class="go-label">Cliente:</span> @o.Cliente.Nombre
+                   &nbsp;|&nbsp; <span class="go-label">Tel:</span> @o.Cliente.telefono</p>
+                <p><span class="go-label">Equipo:</span>
+                   @o.Equipo.Tipo &mdash; @o.Equipo.Marca @o.Equipo.Modelo
+                   &nbsp;|&nbsp; <span class="go-label">Serie:</span> @o.Equipo.NoSerie</p>
+                <p><span class="go-label">Falla:</span> @o.TipoFalla.Nombre</p>
+                <p><span class="go-label">Estado actual:</span> @o.EstadoOrden.Nombre</p>
+            </div>
+        </div>
+
+        <!-- Formulario de actualización -->
+        <form method="post">
+            <input type="hidden" name="OrdenId" value="@o.Id_OrdenServicio" />
+
+            <div class="go-grid">
+
+                <!-- Estado -->
+                <div class="go-seccion">
+                    <div class="go-seccion-header">Estado de la Orden</div>
+                    <div class="go-campo">
+                        <label>Cambiar estado</label>
+                        <select name="NuevoEstadoId">
+                            @foreach (var estado in Model.EstadosOrden)
+                            {
+                                if (estado.Id_EstadoOrden == o.EstadoOrdenId_EstadoOrden)
+                                {
+                                    <option value="@estado.Id_EstadoOrden" selected>@estado.Nombre</option>
+                                }
+                                else
+                                {
+                                    <option value="@estado.Id_EstadoOrden">@estado.Nombre</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="go-campo">
+                        <label>Costo de mano de obra ($)</label>
+                        <input type="number" name="CostoMO" step="0.01" min="0"
+                               value="@o.Costo_MO" />
+                    </div>
+                </div>
+
+                <!-- Diagnóstico -->
+                <div class="go-seccion">
+                    <div class="go-seccion-header">Diagnóstico Técnico</div>
+                    <div class="go-campo">
+                        <label>Diagnóstico encontrado</label>
+                        <textarea name="Diagnostico" rows="5"
+                            placeholder="Ingrese el diagnóstico...">@o.Diagnostico</textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Agregar refacción -->
+            <div class="go-seccion go-seccion-full" style="margin-bottom:20px;">
+                <div class="go-seccion-header">Agregar Refacción</div>
+                <div class="go-grid go-grid-3" style="padding:16px 18px 0;">
+                    <div class="go-campo">
+                        <label>Refacción</label>
+                        <select name="RefaccionId">
+                            <option value="">Seleccione...</option>
+                            @foreach (var r in Model.Refacciones)
+                            {
+                                <option value="@r.Id_Refaccion">@r.Nombre ($@r.Precio)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="go-campo">
+                        <label>Cantidad</label>
+                        <input type="number" name="CantidadRef" min="1" value="1" />
+                    </div>
+                    <div class="go-campo">
+                        <label>Descripción / Nota</label>
+                        <input type="text" name="DescripcionRef"
+                               placeholder="Ej. Pantalla original" />
+                    </div>
+                </div>
+                <div style="padding: 12px 18px 16px; display:flex; justify-content:flex-end;">
+                    <button type="submit" name="accion" value="agregarRefaccion"
+                            class="go-btn-agregar">+ Agregar Refacción</button>
+                </div>
+            </div>
+
+            <!-- Lista de refacciones registradas -->
+            @if (Model.RefaccionesUsadas != null && Model.RefaccionesUsadas.Any())
+            {
+                <div class="go-seccion go-seccion-full" style="margin-bottom:20px;">
+                    <div class="go-seccion-header">Refacciones Registradas</div>
+                    <div class="go-ref-lista" style="padding:12px 18px;">
+                        @foreach (var ru in Model.RefaccionesUsadas)
+                        {
+                            <div class="go-ref-item">
+                                <span>@ru.Refaccion.Nombre</span>
+                                <span>@ru.Cantidad pza(s)</span>
+                                <span>$@ru.Costo.ToString("F2") c/u</span>
+                                <span class="go-ref-item-costo">
+                                    $@((ru.Cantidad * ru.Costo).ToString("F2"))
+                                </span>
+                                <span></span>
+                            </div>
+                        }
+                        <div class="go-costo-total" style="margin-top:12px;">
+                            Total refacciones: $@Model.TotalRefacciones.ToString("F2")
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.Mensaje != null)
+            {
+                <div class="ro-msg ro-msg-ok">@Model.Mensaje</div>
+            }
+            @if (Model.Error != null)
+            {
+                <div class="ro-msg ro-msg-err">@Model.Error</div>
+            }
+
+            <div class="ro-acciones">
+                <button type="submit" name="accion" value="guardar"
+                        class="ro-btn-registrar">Guardar Cambios</button>
+            </div>
+
+        </form>
+    }
+    else if (Model.IdBuscado != null)
+    {
+        <div class="go-no-encontrado">
+            No se encontró ninguna orden con el ID <strong>@Model.IdBuscado</strong>.
+        </div>
+    }
+
+</div>
+
+</body>
+</html>
