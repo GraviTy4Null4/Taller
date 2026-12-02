@@ -1,0 +1,103 @@
+﻿@page
+@model Taller_Reparacion.Pages.HistorialesModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historiales</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<nav>
+    <span>Taller de Tecnología</span>
+    <div class="nav-links">
+        <button onclick="location.href='/RegistrarOrden'">Registrar Orden</button>
+        <button onclick="location.href='/GestionarOrden'">Gestionar Orden</button>
+        <button class="active">Historiales</button>
+    </div>
+</nav>
+
+<div class="hi-wrapper">
+    <h2 class="hi-titulo">Consultar Historiales</h2>
+    <p class="hi-subtitulo">Busque el historial de reparaciones por cliente, equipo o ID de orden.</p>
+
+    <!-- Buscador -->
+    <form method="get" class="hi-buscador">
+        <select name="tipoBusqueda">
+      <option value="cliente" selected="@(Model.TipoBusqueda == "cliente")">Por Cliente</option>
+    <option value="equipo" selected="@(Model.TipoBusqueda == "equipo")">Por Equipo</option>
+    <option value="id" selected="@(Model.TipoBusqueda == "id")">Por ID de Orden</option>
+        </select>
+        <input type="text" name="termino" value="@Model.Termino"
+               placeholder="Ingrese nombre, marca/modelo o ID..." />
+        <button type="submit">Consultar</button>
+    </form>
+
+    <!-- Resultados -->
+    @if (Model.Resultados != null)
+    {
+        if (Model.Resultados.Any())
+        {
+            <div class="hi-resumen">
+                <strong>@Model.Resultados.Count</strong> resultado(s) para
+                "<em>@Model.Termino</em>"
+            </div>
+
+            <div class="hi-tabla-wrapper">
+                <table class="hi-tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Cliente</th>
+                            <th>Equipo</th>
+                            <th>Falla</th>
+                            <th>Estado</th>
+                            <th>Costo MO</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.Resultados)
+                        {
+                            <tr>
+                                <td><strong>#@o.Id_OrdenServicio</strong></td>
+                                <td>@o.Fecha_recepcion.ToString("dd/MM/yyyy")</td>
+                                <td>@o.Cliente.Nombre</td>
+                                <td>@o.Equipo.Marca @o.Equipo.Modelo</td>
+                                <td>@o.TipoFalla.Nombre</td>
+                                <td>
+                                    <span class="hi-estado hi-estado-@(o.EstadoOrden.Nombre.ToLower().Replace(" ", "-"))">
+                                         @o.EstadoOrden.Nombre
+                                    </span>
+                                </td>
+                                <td class="hi-costo">$@o.Costo_MO.ToString("F2")</td>
+                                <td>
+                                    <button class="hi-btn-ver"
+                                        onclick="location.href='/GestionarOrden?id=@o.Id_OrdenServicio'">
+                                        Ver
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="go-no-encontrado">
+                No se encontraron resultados para "<strong>@Model.Termino</strong>".
+            </div>
+        }
+    }
+</div>
+
+</body>
+</html>
