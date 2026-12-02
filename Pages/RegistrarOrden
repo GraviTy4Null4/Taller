@@ -1,0 +1,120 @@
+@page
+@model Taller_Reparacion.Pages.RegistrarOrdenModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Orden</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<nav>
+    <span>Taller de Tecnología</span>
+    <div class="nav-links">
+        <button class="active">Registrar Orden</button>
+        <button onclick="location.href='/GestionarOrden'">Gestionar Orden</button>
+        <button onclick="location.href='/Historiales'">Historiales</button>
+    </div>
+</nav>
+
+<div class="ro-wrapper">
+    <h2 class="ro-titulo">Nueva Orden de Servicio</h2>
+
+    <form method="post">
+
+        <!-- SECCIÓN 1: Cliente -->
+        <div class="ro-seccion">
+            <div class="ro-seccion-header">
+                <span class="ro-num">1</span>
+                <span>Datos del Cliente</span>
+            </div>
+            <div class="ro-grid">
+                <div class="ro-campo">
+                    <label>Nombre del cliente</label>
+                    <input type="text" asp-for="NuevoCliente.Nombre" placeholder="Ej. Juan Pérez" autocomplete="off" />
+                </div>
+                <div class="ro-campo">
+                    <label>Teléfono</label>
+                    <input type="text" asp-for="NuevoCliente.telefono" placeholder="Ej. 312-555-1234" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: Equipo -->
+        <div class="ro-seccion">
+            <div class="ro-seccion-header">
+                <span class="ro-num">2</span>
+                <span>Datos del Equipo</span>
+            </div>
+            <div class="ro-grid">
+                <div class="ro-campo">
+                    <label>Tipo de dispositivo</label>
+                    <select asp-for="NuevoEquipo.Tipo">
+                        <option value="">Seleccione...</option>
+                        <option>Smartphone</option>
+                        <option>Laptop</option>
+                        <option>Tablet</option>
+                        <option>PC de escritorio</option>
+                        <option>Impresora</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <div class="ro-campo">
+                    <label>Marca</label>
+                    <input type="text" asp-for="NuevoEquipo.Marca" placeholder="Ej. Samsung, HP" autocomplete="off" />
+                </div>
+                <div class="ro-campo">
+                    <label>Modelo</label>
+                    <input type="text" asp-for="NuevoEquipo.Modelo" placeholder="Ej. Galaxy S21" autocomplete="off" />
+                </div>
+                <div class="ro-campo">
+                    <label>Número de serie</label>
+                    <input type="text" asp-for="NuevoEquipo.NoSerie" placeholder="Opcional" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: Falla -->
+        <div class="ro-seccion">
+            <div class="ro-seccion-header">
+                <span class="ro-num">3</span>
+                <span>Falla Reportada</span>
+            </div>
+            <div class="ro-grid ro-grid-1col">
+                <div class="ro-campo">
+                    <label>Tipo de falla</label>
+                    <select asp-for="TipoFallaId">
+                        <option value="">Seleccione el tipo...</option>
+                        @foreach (var tf in Model.TipoFallas)
+                        {
+                            <option value="@tf.Id_TipoFalla">@tf.Nombre</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Mensaje != null)
+        {
+            <div class="ro-msg ro-msg-ok">@Model.Mensaje</div>
+        }
+        @if (Model.Error != null)
+        {
+            <div class="ro-msg ro-msg-err">@Model.Error</div>
+        }
+
+        <div class="ro-acciones">
+            <button type="submit" class="ro-btn-registrar">Registrar Orden</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
