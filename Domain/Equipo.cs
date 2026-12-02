@@ -7,7 +7,6 @@ namespace Taller_Reparacion.Domain
     {
         [Key]
         public int Id_Equipo { get; set; }
-        public int Id_Cliente { get; set; }
         public Cliente Cliente { get; set; }
         public string Tipo { get; set; }
         public string Marca { get; set; }

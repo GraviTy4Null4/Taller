@@ -6,13 +6,9 @@ namespace Taller_Reparacion.Domain
     {
         [Key] 
         public int Id_OrdenServicio { get; set; }
-        public int Id_Equipo { get; set; }
         public Equipo Equipo { get; set; }
-        public int Id_Cliente { get; set; }
         public Cliente Cliente { get; set; }
-        public int Id_TipoFalla { get; set; }
         public TipoFalla TipoFalla { get; set; }
-        public int Id_EstadoOrden { get; set; }
         public EstadoOrden EstadoOrden { get; set; }  
         public DateOnly Fecha_recepcion { get; set; }
         public String Diagnostico { get; set; }
